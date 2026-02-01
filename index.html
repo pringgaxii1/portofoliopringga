@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pringga Rizkya Fauzilhaq - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --color-bg: #ffffff;
+      --color-surface: #ffffff;
+      --color-text: #1a1a1a;
+      --color-primary: #2563eb;
+      --color-secondary: #4b5563;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .gradient-text {
+      background: var(--color-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .glow-effect {
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.1);
+    }
+    
+    .hover-lift {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+    .stagger-6 { animation-delay: 0.6s; }
+    
+    .skill-progress {
+      background: var(--color-primary);
+      border-radius: 4px;
+      height: 8px;
+      transition: width 1.5s ease-out;
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-primary);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .card-border {
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+    }
+    
+    .input-field {
+      background: #ffffff;
+      border: 1px solid #d0d0d0;
+      transition: all 0.3s ease;
+    }
+    
+    .input-field:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      outline: none;
+    }
+    
+    .btn-primary {
+      background: var(--color-primary);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+    }
+    
+    .mobile-menu {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+    
+    .toast {
+      animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes fadeOut {
+      to { opacity: 0; }
+    }
+    
+    .loading-spinner {
+      border: 2px solid rgba(37, 99, 235, 0.2);
+      border-top: 2px solid var(--color-primary);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .hero-pattern {
+      background: #ffffff;
+    }
+    
+    .timeline-line {
+      position: relative;
+    }
+    
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--color-primary), transparent);
+    }
+    
+    .profile-img-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 50%;
+    }
+    
+    .profile-img-container::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(45deg, var(--color-primary), #0052a3, var(--color-primary));
+      border-radius: 50%;
+      z-index: -1;
+      animation: rotate 3s linear infinite;
+    }
+    
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+    
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      color: var(--color-primary);
+      transform: translateY(-3px) scale(1.1);
+    }
+    
+    .section-divider {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary), transparent);
+      margin: 0 auto;
+    }
+    
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-primary) var(--color-surface);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full font-body" style="background-color: var(--color-bg); color: var(--color-text);">
+  <div id="app-wrapper" class="h-full w-full overflow-auto"><!-- Toast Container -->
+   <div id="toast-container" class="fixed top-24 right-4 z-50 space-y-2"></div><!-- Mobile Menu Overlay -->
+   <div id="mobile-overlay" class="fixed inset-0 bg-black/60 z-40 hidden" onclick="toggleMobileMenu()"></div><!-- Mobile Sidebar -->
+   <aside id="mobile-menu" class="mobile-menu fixed left-0 top-0 h-full w-72 z-50 p-6 card-border" style="background-color: var(--color-surface);">
+    <div class="flex justify-between items-center mb-8"><span class="font-display text-xl font-bold gradient-text">P'ortofolio</span> <button onclick="toggleMobileMenu()" class="text-2xl" style="color: var(--color-text);">✕</button>
+    </div>
+    <nav class="space-y-4"><a href="#home" class="block py-3 text-base font-medium hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-text);" onclick="toggleMobileMenu()">🏠 Beranda</a> <a href="#about" class="block py-3 text-base font-medium hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-text);" onclick="toggleMobileMenu()">👤 Tentang Saya</a> <a href="#skills" class="block py-3 text-base font-medium hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-text);" onclick="toggleMobileMenu()">⚡ Keahlian</a> <a href="#portfolio" class="block py-3 text-base font-medium hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-text);" onclick="toggleMobileMenu()">💼 Portofolio</a> <a href="#experience" class="block py-3 text-base font-medium hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-text);" onclick="toggleMobileMenu()">🏆 Pengalaman</a> <a href="#contact" class="block py-3 text-base font-medium hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-text);" onclick="toggleMobileMenu()">📧 Kontak</a>
+    </nav>
+   </aside><!-- Header / Navbar -->
+   <header class="fixed top-0 left-0 right-0 z-30 card-border" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center py-4"><!-- Logo & Name -->
+      <div class="flex items-center gap-4">
+       <div class="w-16 h-16 rounded-full glow-effect flex items-center justify-center overflow-hidden" style="background: var(--color-primary);"><img id="nav-profile-img" src="" alt="PF" class="w-full h-full object-cover hidden" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"> <span class="font-display text-2xl font-bold text-white">PF</span>
+       </div>
+       <div class="hidden sm:block">
+        <p class="font-display text-xl font-bold" style="color: var(--color-text);">Pringga Rizkya Fauzilhaq</p>
+        <p class="text-sm font-medium gradient-text">P'ortofolio</p>
+       </div>
+      </div><!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-sm font-medium tracking-wide active" style="color: var(--color-text);">BERANDA</a> <a href="#about" class="nav-link text-sm font-medium tracking-wide" style="color: var(--color-text);">TENTANG</a> <a href="#skills" class="nav-link text-sm font-medium tracking-wide" style="color: var(--color-text);">KEAHLIAN</a> <a href="#portfolio" class="nav-link text-sm font-medium tracking-wide" style="color: var(--color-text);">PORTOFOLIO</a> <a href="#experience" class="nav-link text-sm font-medium tracking-wide" style="color: var(--color-text);">PENGALAMAN</a> <a href="#contact" class="nav-link text-sm font-medium tracking-wide" style="color: var(--color-text);">KONTAK</a>
+      </nav><!-- Search & Mobile Menu -->
+      <div class="flex items-center gap-4"><!-- Search Bar -->
+       <div class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full card-border">
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-secondary);"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+        </svg><input type="text" id="search-input" placeholder="Cari..." class="bg-transparent text-sm w-32 focus:outline-none" style="color: var(--color-text);" oninput="handleSearch(this.value)">
+       </div><!-- Mobile Menu Button --> <button onclick="toggleMobileMenu()" class="md:hidden p-2" style="color: var(--color-text);">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+        </svg></button>
+      </div>
+     </div>
+    </div>
+   </header><!-- Search Results -->
+   <div id="search-results" class="fixed top-20 right-4 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 w-80 rounded-xl card-border glow-effect p-4 hidden z-50" style="background-color: var(--color-surface);">
+    <p class="text-sm mb-2 font-medium" style="color: var(--color-secondary);">Hasil Pencarian:</p>
+    <div id="search-results-content"></div>
+   </div><!-- Main Content -->
+   <main class="pt-20"><!-- Hero Section / Beranda -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden hero-pattern">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center"><!-- Text Content -->
+       <div class="space-y-8">
+        <div class="fade-in stagger-1 opacity-0">
+         <p class="text-sm tracking-[0.3em] uppercase mb-4 font-semibold gradient-text" id="hero-greeting">Halo, Saya...</p>
+        </div>
+        <h1 class="fade-in stagger-2 opacity-0"><span class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold block mb-3" style="color: var(--color-text);">Pringga</span> <span class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold gradient-text">Rizkya F.</span></h1>
+        <div class="fade-in stagger-3 opacity-0 flex items-center gap-4">
+         <div class="section-divider"></div>
+         <p class="text-xl font-semibold gradient-text">Pembuat Rencana &amp; Menemukan Solusi</p>
+        </div>
+        <p class="fade-in stagger-4 opacity-0 text-lg leading-relaxed max-w-lg" style="color: var(--color-secondary);">Pelajar SMA dengan minat di bidang Teknik Sipil dan Arsitektur. Aktif dalam kepanitiaan dan kepengurusan, serta memiliki kemampuan berpikir kritis dan problem solving.</p>
+        <div class="fade-in stagger-5 opacity-0 flex flex-wrap gap-4"><a href="#portfolio" class="btn-primary px-8 py-4 rounded-lg font-semibold text-sm tracking-wide text-black relative z-10"> <span id="hero-cta-text">LIHAT PORTOFOLIO</span> </a> <a href="#contact" class="px-8 py-4 rounded-lg font-semibold text-sm tracking-wide card-border hover-lift" style="color: var(--color-text);"> HUBUNGI SAYA </a>
+        </div><!-- Quick Stats -->
+        <div class="fade-in stagger-6 opacity-0 grid grid-cols-3 gap-4 pt-8">
+         <div class="text-center">
+          <p class="font-display text-3xl font-bold gradient-text">5+</p>
+          <p class="text-xs font-medium mt-1" style="color: var(--color-secondary);">Pengalaman Kepanitiaan</p>
+         </div>
+         <div class="text-center">
+          <p class="font-display text-3xl font-bold gradient-text">2+</p>
+          <p class="text-xs font-medium mt-1" style="color: var(--color-secondary);">Pengalaman Kepengurusan</p>
+         </div>
+         <div class="text-center">
+          <p class="font-display text-3xl font-bold gradient-text">6+</p>
+          <p class="text-xs font-medium mt-1" style="color: var(--color-secondary);">Prestasi</p>
+         </div>
+        </div>
+       </div><!-- Profile Image -->
+       <div class="fade-in stagger-4 opacity-0 flex justify-center lg:justify-end">
+        <div class="relative">
+         <div class="profile-img-container w-80 h-80 sm:w-96 sm:h-96 lg:w-[28rem] lg:h-[28rem] glow-effect" style="background: #f9fafb;"><img id="hero-profile-img" src="" alt="Pringga Rizkya Fauzilhaq" class="w-full h-full object-cover hidden" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="w-full h-full flex items-center justify-center" style="background: #f9fafb;"><span class="text-8xl">👨‍🎓</span>
+          </div>
+         </div><!-- Decorative Elements -->
+         <div class="absolute -top-6 -right-6 w-12 h-12 rounded-full glow-effect" style="background: var(--color-primary);"></div>
+         <div class="absolute -bottom-4 -left-4 w-8 h-8 rounded-full glow-effect" style="background: var(--color-primary);"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- About Section -->
+    <section id="about" class="py-24" style="background-color: var(--color-surface);">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <p class="text-sm tracking-[0.3em] uppercase mb-4 font-semibold gradient-text">Profil Lengkap</p>
+       <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4" style="color: var(--color-text);">Tentang Saya</h2>
+       <div class="section-divider"></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12"><!-- Personal Info -->
+       <div class="space-y-6">
+        <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+         <h3 class="font-display text-2xl font-bold mb-6 gradient-text">Informasi Pribadi</h3>
+         <div class="space-y-4">
+          <div class="flex items-start gap-3"><span class="text-xl">👤</span>
+           <div>
+            <p class="text-sm font-medium" style="color: var(--color-secondary);">Nama Lengkap</p>
+            <p class="font-semibold" style="color: var(--color-text);">Pringga Rizkya Fauzilhaq</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-3"><span class="text-xl">🎂</span>
+           <div>
+            <p class="text-sm font-medium" style="color: var(--color-secondary);">Tanggal Lahir</p>
+            <p class="font-semibold" style="color: var(--color-text);">Subang, 14 April 2008</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-3"><span class="text-xl">⚧️</span>
+           <div>
+            <p class="text-sm font-medium" style="color: var(--color-secondary);">Jenis Kelamin</p>
+            <p class="font-semibold" style="color: var(--color-text);">Laki-laki</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-3"><span class="text-xl">🕌</span>
+           <div>
+            <p class="text-sm font-medium" style="color: var(--color-secondary);">Agama</p>
+            <p class="font-semibold" style="color: var(--color-text);">Islam</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-3"><span class="text-xl">📍</span>
+           <div>
+            <p class="text-sm font-medium" style="color: var(--color-secondary);">Alamat</p>
+            <p class="font-semibold leading-relaxed" style="color: var(--color-text);">Jln. Raya Simpang, Desa Tambakmekar, Rt.09/Rw.04, Kec. Jalancagak, Kab. Subang, Prov. Jawa Barat</p>
+           </div>
+          </div>
+         </div>
+        </div><!-- Hobbies & Motto -->
+        <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+         <h3 class="font-display text-2xl font-bold mb-6 gradient-text">Hobi &amp; Motto</h3>
+         <div class="space-y-4">
+          <div>
+           <p class="text-sm font-medium mb-2" style="color: var(--color-secondary);">Hobi</p>
+           <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-sm font-medium card-border" style="color: var(--color-text);">🎸 Bermain Gitar</span> <span class="px-3 py-1 rounded-full text-sm font-medium card-border" style="color: var(--color-text);">������ Berlari</span> <span class="px-3 py-1 rounded-full text-sm font-medium card-border" style="color: var(--color-text);">🎵 Mendengarkan Musik</span>
+           </div>
+          </div>
+          <div>
+           <p class="text-sm font-medium mb-2" style="color: var(--color-secondary);">Motto Hidup</p>
+           <p class="font-display text-2xl font-bold gradient-text">"Saya bisa."</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Education & Goals -->
+       <div class="space-y-6"><!-- Goals -->
+        <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+         <h3 class="font-display text-2xl font-bold mb-6 gradient-text">Minat &amp; Tujuan</h3>
+         <p class="leading-relaxed" style="color: var(--color-text);">Saya minat di bidang <span class="font-semibold gradient-text">Teknik, terkhususnya Teknik Sipil</span>. Lalu saya akan melanjutkan studi saya ke <span class="font-semibold gradient-text">Universitas Diponegoro</span> dengan mengambil jurusan <span class="font-semibold gradient-text">Teknik Infrastruktur Sipil dan Perancangan Arsitektur (D4)</span>.</p>
+        </div><!-- Education -->
+        <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+         <h3 class="font-display text-2xl font-bold mb-6 gradient-text">Pendidikan</h3>
+         <div class="space-y-4 timeline-line pl-8">
+          <div class="relative">
+           <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full" style="background: var(--color-primary);"></div>
+           <p class="text-sm font-medium mb-1 gradient-text">2023 - 2026</p>
+           <p class="font-semibold" style="color: var(--color-text);">SMA 1 Subang</p>
+          </div>
+          <div class="relative">
+           <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full" style="background: rgba(0, 212, 255, 0.6);"></div>
+           <p class="text-sm font-medium mb-1 gradient-text">2020 - 2023</p>
+           <p class="font-semibold" style="color: var(--color-text);">SMP 1 Subang</p>
+          </div>
+          <div class="relative">
+           <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full" style="background: rgba(0, 212, 255, 0.3);"></div>
+           <p class="text-sm font-medium mb-1 gradient-text">2014 - 2020</p>
+           <p class="font-semibold" style="color: var(--color-text);">SD Cinta Marga</p>
+          </div>
+         </div>
+        </div><!-- Values -->
+        <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+         <h3 class="font-display text-2xl font-bold mb-6 gradient-text">Nilai &amp; Keunggulan</h3>
+         <div class="flex flex-wrap gap-2"><span class="px-4 py-2 rounded-lg text-sm font-medium card-border" style="color: var(--color-text);">💡 Berpikir Rasional</span> <span class="px-4 py-2 rounded-lg text-sm font-medium card-border" style="color: var(--color-text);">🔄 Mudah Beradaptasi</span> <span class="px-4 py-2 rounded-lg text-sm font-medium card-border" style="color: var(--color-text);">🤝 Aktif Kerjasama</span> <span class="px-4 py-2 rounded-lg text-sm font-medium card-border" style="color: var(--color-text);">🎨 Kreatif</span> <span class="px-4 py-2 rounded-lg text-sm font-medium card-border" style="color: var(--color-text);">🎯 Problem Solving</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Skills Section -->
+    <section id="skills" class="py-24" style="background-color: var(--color-bg);">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <p class="text-sm tracking-[0.3em] uppercase mb-4 font-semibold gradient-text">Kemampuan</p>
+       <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4" style="color: var(--color-text);">Keahlian Saya</h2>
+       <div class="section-divider"></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12"><!-- Soft Skills -->
+       <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+        <div class="flex items-center gap-4 mb-8">
+         <div class="w-14 h-14 rounded-xl flex items-center justify-center glow-effect" style="background: var(--color-primary);"><span class="text-2xl">🧠</span>
+         </div>
+         <h3 class="font-display text-2xl font-bold" style="color: var(--color-text);">Soft Skills</h3>
+        </div>
+        <div class="space-y-6">
+         <div>
+          <div class="flex justify-between mb-2"><span class="font-semibold" style="color: var(--color-text);">Berpikir Kritis</span> <span class="font-semibold gradient-text">95%</span>
+          </div>
+          <div class="w-full h-3 rounded-full" style="background: #e5e7eb;">
+           <div class="skill-progress" style="width: 95%;"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span class="font-semibold" style="color: var(--color-text);">Problem Solving</span> <span class="font-semibold gradient-text">90%</span>
+          </div>
+          <div class="w-full h-3 rounded-full" style="background: rgba(0, 212, 255, 0.1);">
+           <div class="skill-progress" style="width: 90%;"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span class="font-semibold" style="color: var(--color-text);">Mudah Beradaptasi</span> <span class="font-semibold gradient-text">88%</span>
+          </div>
+          <div class="w-full h-3 rounded-full" style="background: rgba(0, 212, 255, 0.1);">
+           <div class="skill-progress" style="width: 88%;"></div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Hard Skills -->
+       <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+        <div class="flex items-center gap-4 mb-8">
+         <div class="w-14 h-14 rounded-xl flex items-center justify-center glow-effect" style="background: var(--color-primary);"><span class="text-2xl">💻</span>
+         </div>
+         <h3 class="font-display text-2xl font-bold" style="color: var(--color-text);">Hard Skills</h3>
+        </div>
+        <div class="space-y-6">
+         <div>
+          <p class="font-semibold mb-3" style="color: var(--color-text);">Software Desain &amp; Editing</p>
+          <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-lg text-sm font-medium card-border">Canva</span> <span class="px-3 py-1 rounded-lg text-sm font-medium card-border">Adobe Premier</span> <span class="px-3 py-1 rounded-lg text-sm font-medium card-border">Adobe Photoshop</span> <span class="px-3 py-1 rounded-lg text-sm font-medium card-border">Picsart</span> <span class="px-3 py-1 rounded-lg text-sm font-medium card-border">AutoCAD</span> <span class="px-3 py-1 rounded-lg text-sm font-medium card-border">CapCut</span>
+          </div>
+         </div>
+         <div>
+          <p class="font-semibold mb-3" style="color: var(--color-text);">Game Development</p>
+          <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-lg text-sm font-medium card-border">C++ (Backend)</span> <span class="px-3 py-1 rounded-lg text-sm font-medium card-border">Scratch</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Portfolio Section -->
+    <section id="portfolio" class="py-24" style="background-color: var(--color-surface);">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <p class="text-sm tracking-[0.3em] uppercase mb-4 font-semibold gradient-text">Karya Saya</p>
+       <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4" style="color: var(--color-text);">Portofolio</h2>
+       <div class="section-divider"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Project 1 -->
+       <div class="card-border rounded-2xl overflow-hidden hover-lift glow-effect">
+        <div class="aspect-video flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, rgba(0, 102, 204, 0.05), rgba(0, 82, 163, 0.05));"><img id="project-1-img" src="" alt="Project 1" class="w-full h-full object-cover hidden" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"> <span class="text-6xl">📁</span>
+        </div>
+        <div class="p-6">
+         <h3 class="font-display text-xl font-bold mb-2" id="project-1-title" style="color: var(--color-text);">Proyek 1</h3>
+         <p class="text-sm mb-4" id="project-1-desc" style="color: var(--color-secondary);">Deskripsi proyek akan ditampilkan di sini.</p><a href="#" id="project-1-link" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-lg text-sm font-semibold card-border hover:bg-[var(--color-primary)] hover:text-black transition-all" style="color: var(--color-text);"> Lihat Detail → </a>
+        </div>
+       </div><!-- Project 2 -->
+       <div class="card-border rounded-2xl overflow-hidden hover-lift glow-effect">
+        <div class="aspect-video flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, rgba(0, 102, 204, 0.05), rgba(0, 82, 163, 0.05));"><img id="project-2-img" src="" alt="Project 2" class="w-full h-full object-cover hidden" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"> <span class="text-6xl">📁</span>
+        </div>
+        <div class="p-6">
+         <h3 class="font-display text-xl font-bold mb-2" id="project-2-title" style="color: var(--color-text);">Proyek 2</h3>
+         <p class="text-sm mb-4" id="project-2-desc" style="color: var(--color-secondary);">Deskripsi proyek akan ditampilkan di sini.</p><a href="#" id="project-2-link" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-lg text-sm font-semibold card-border hover:bg-[var(--color-primary)] hover:text-black transition-all" style="color: var(--color-text);"> Lihat Detail → </a>
+        </div>
+       </div><!-- Project 3 -->
+       <div class="card-border rounded-2xl overflow-hidden hover-lift glow-effect">
+        <div class="aspect-video flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 168, 204, 0.1));"><img id="project-3-img" src="" alt="Project 3" class="w-full h-full object-cover hidden" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"> <span class="text-6xl">📁</span>
+        </div>
+        <div class="p-6">
+         <h3 class="font-display text-xl font-bold mb-2" id="project-3-title" style="color: var(--color-text);">Proyek 3</h3>
+         <p class="text-sm mb-4" id="project-3-desc" style="color: var(--color-secondary);">Deskripsi proyek akan ditampilkan di sini.</p><a href="#" id="project-3-link" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-lg text-sm font-semibold card-border hover:bg-[var(--color-primary)] hover:text-black transition-all" style="color: var(--color-text);"> Lihat Detail → </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Experience Section -->
+    <section id="experience" class="py-24" style="background-color: var(--color-bg);">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <p class="text-sm tracking-[0.3em] uppercase mb-4 font-semibold gradient-text">Perjalanan</p>
+       <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4" style="color: var(--color-text);">Pengalaman &amp; Prestasi</h2>
+       <div class="section-divider"></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12"><!-- Pengalaman Kepanitiaan -->
+       <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+        <h3 class="font-display text-2xl font-bold mb-6 gradient-text">Pengalaman Kepanitiaan</h3>
+        <div class="space-y-4 timeline-line pl-8">
+         <div class="relative">
+          <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full glow-effect" style="background: var(--color-primary);"></div>
+          <p class="text-sm font-medium mb-1 gradient-text">2025/2026</p>
+          <p class="font-semibold mb-1" style="color: var(--color-text);">Sie. Acara Pekan Kreativitas Sekolah ODDYSEY</p>
+          <p class="text-xs" style="color: var(--color-secondary);">SMAN 1 Subang</p>
+         </div>
+         <div class="relative">
+          <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full" style="background: rgba(0, 212, 255, 0.7);"></div>
+          <p class="text-sm font-medium mb-1 gradient-text">2023/2024</p>
+          <p class="font-semibold mb-1" style="color: var(--color-text);">Sie. Acara Diklat Anggota KIR</p>
+          <p class="text-xs" style="color: var(--color-secondary);">SMAN 1 Subang</p>
+         </div>
+         <div class="relative">
+          <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full" style="background: rgba(0, 212, 255, 0.7);"></div>
+          <p class="text-sm font-medium mb-1 gradient-text">2023/2024</p>
+          <p class="font-semibold mb-1" style="color: var(--color-text);">Ketua Pelaksana PGP-Perjumsa</p>
+          <p class="text-xs" style="color: var(--color-secondary);">SMAN 1 Subang</p>
+         </div>
+         <div class="relative">
+          <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full" style="background: rgba(0, 212, 255, 0.5);"></div>
+          <p class="text-sm font-medium mb-1 gradient-text">2023/2024</p>
+          <p class="font-semibold mb-1" style="color: var(--color-text);">Sekretaris Buka Bersama Ganeca-Padmanaba</p>
+          <p class="text-xs" style="color: var(--color-secondary);">SMAN 1 Subang</p>
+         </div>
+         <div class="relative">
+          <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full" style="background: rgba(0, 212, 255, 0.3);"></div>
+          <p class="text-sm font-medium mb-1 gradient-text">2023/2024</p>
+          <p class="font-semibold mb-1" style="color: var(--color-text);">Sie. Acara Buka Bersama Angkatan LXIX</p>
+          <p class="text-xs" style="color: var(--color-secondary);">SMPN 1 Subang</p>
+         </div>
+        </div>
+       </div><!-- Pengalaman Kepengurusan -->
+       <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+        <h3 class="font-display text-2xl font-bold mb-6 gradient-text">Pengalaman Kepengurusan</h3>
+        <div class="space-y-4 timeline-line pl-8">
+         <div class="relative">
+          <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full glow-effect" style="background: var(--color-primary);"></div>
+          <p class="text-sm font-medium mb-1 gradient-text">2024/2025</p>
+          <p class="font-semibold mb-1" style="color: var(--color-text);">Pengurus DA Ganeca-Padmanaba</p>
+          <p class="text-xs" style="color: var(--color-secondary);">SMAN 1 Subang</p>
+         </div>
+         <div class="relative">
+          <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full" style="background: rgba(0, 212, 255, 0.6);"></div>
+          <p class="text-sm font-medium mb-1 gradient-text">2022/2023</p>
+          <p class="font-semibold mb-1" style="color: var(--color-text);">Pengurus DP Patriot Pandu Bhima</p>
+          <p class="text-xs" style="color: var(--color-secondary);">SMPN 1 Subang</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Prestasi -->
+      <div class="mt-12 grid md:grid-cols-2 gap-8"><!-- Akademik -->
+       <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center glow-effect" style="background: linear-gradient(135deg, var(--color-primary), #00a8cc);"><span class="text-2xl">🎓</span>
+         </div>
+         <h3 class="font-display text-2xl font-bold" style="color: var(--color-text);">Prestasi Akademik</h3>
+        </div>
+        <div class="space-y-3">
+         <div class="p-4 rounded-lg card-border">
+          <p class="font-semibold mb-1" style="color: var(--color-text);">��� Peringkat 9 OSN Informatika</p>
+          <p class="text-sm" style="color: var(--color-secondary);">Se-Kabupaten</p>
+         </div>
+         <div class="p-4 rounded-lg card-border">
+          <p class="font-semibold mb-1" style="color: var(--color-text);">�� Peserta Babak Penyisihan KMNR</p>
+          <p class="text-sm" style="color: var(--color-secondary);">Se-Kabupaten</p>
+         </div>
+         <div class="p-4 rounded-lg card-border">
+          <p class="font-semibold mb-1" style="color: var(--color-text);">🏅 Nilai C Olimpiade Sains Jabar</p>
+          <p class="text-sm" style="color: var(--color-secondary);">Cabang Matematika</p>
+         </div>
+        </div>
+       </div><!-- Non-Akademik -->
+       <div class="card-border rounded-2xl p-8 glow-effect hover-lift">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center glow-effect" style="background: linear-gradient(135deg, var(--color-primary), #00a8cc);"><span class="text-2xl">🏆</span>
+         </div>
+         <h3 class="font-display text-2xl font-bold" style="color: var(--color-text);">Prestasi Non-Akademik</h3>
+        </div>
+        <div class="space-y-3">
+         <div class="p-4 rounded-lg card-border">
+          <p class="font-semibold mb-1" style="color: var(--color-text);">⛺ Peserta Raimuna Daerah</p>
+          <p class="text-sm" style="color: var(--color-secondary);">2025</p>
+         </div>
+         <div class="p-4 rounded-lg card-border">
+          <p class="font-semibold mb-1" style="color: var(--color-text);">⛺ Peserta Raimuna Cabang</p>
+          <p class="text-sm" style="color: var(--color-secondary);">2024</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Certificates -->
+      <div class="mt-12">
+       <h3 class="font-display text-3xl font-bold mb-8 text-center gradient-text">Sertifikat</h3>
+       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Certificate 1 -->
+        <div class="card-border rounded-2xl overflow-hidden hover-lift glow-effect">
+         <div class="aspect-video flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 168, 204, 0.1));"><img id="cert-1-img" src="" alt="Certificate 1" class="w-full h-full object-cover hidden" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"> <span class="text-6xl">📜</span>
+         </div>
+         <div class="p-4 text-center">
+          <p class="font-semibold" id="cert-1-name" style="color: var(--color-text);">Sertifikat 1</p>
+         </div>
+        </div><!-- Certificate 2 -->
+        <div class="card-border rounded-2xl overflow-hidden hover-lift glow-effect">
+         <div class="aspect-video flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 168, 204, 0.1));"><img id="cert-2-img" src="" alt="Certificate 2" class="w-full h-full object-cover hidden" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"> <span class="text-6xl">📜</span>
+         </div>
+         <div class="p-4 text-center">
+          <p class="font-semibold" id="cert-2-name" style="color: var(--color-text);">Sertifikat 2</p>
+         </div>
+        </div><!-- Certificate 3 -->
+        <div class="card-border rounded-2xl overflow-hidden hover-lift glow-effect">
+         <div class="aspect-video flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 168, 204, 0.1));"><img id="cert-3-img" src="" alt="Certificate 3" class="w-full h-full object-cover hidden" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"> <span class="text-6xl">📜</span>
+         </div>
+         <div class="p-4 text-center">
+          <p class="font-semibold" id="cert-3-name" style="color: var(--color-text);">Sertifikat 3</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Contact Section -->
+    <section id="contact" class="py-24" style="background-color: var(--color-surface);">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <p class="text-sm tracking-[0.3em] uppercase mb-4 font-semibold gradient-text">Mari Terhubung</p>
+       <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4" style="color: var(--color-text);">Hubungi Saya</h2>
+       <div class="section-divider"></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12"><!-- Contact Info -->
+       <div class="space-y-6">
+        <p class="text-lg leading-relaxed" style="color: var(--color-secondary);">Tertarik untuk berkolaborasi atau memiliki pertanyaan? Jangan ragu untuk menghubungi saya melalui form atau kontak di bawah ini.</p>
+        <div class="space-y-4"><a href="mailto:pringgarizkyaf@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl card-border glow-effect hover-lift">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center glow-effect" style="background: linear-gradient(135deg, var(--color-primary), #00a8cc);"><span class="text-2xl">📧</span>
+          </div>
+          <div>
+           <p class="text-sm font-medium" style="color: var(--color-secondary);">Email</p>
+           <p class="font-semibold" style="color: var(--color-text);">pringgarizkyaf@gmail.com</p>
+          </div></a> <a href="https://wa.me/6283195793603" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-5 rounded-2xl card-border glow-effect hover-lift">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center glow-effect" style="background: linear-gradient(135deg, var(--color-primary), #00a8cc);"><span class="text-2xl">📱</span>
+          </div>
+          <div>
+           <p class="text-sm font-medium" style="color: var(--color-secondary);">WhatsApp</p>
+           <p class="font-semibold" style="color: var(--color-text);">0831-9579-3603</p>
+          </div></a>
+         <div class="flex items-center gap-4 p-5 rounded-2xl card-border glow-effect">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center glow-effect" style="background: linear-gradient(135deg, var(--color-primary), #00a8cc);"><span class="text-2xl">📍</span>
+          </div>
+          <div>
+           <p class="text-sm font-medium" style="color: var(--color-secondary);">Lokasi</p>
+           <p class="font-semibold" style="color: var(--color-text);">Subang, Jawa Barat</p>
+          </div>
+         </div>
+        </div><!-- Social Media -->
+        <div class="card-border rounded-2xl p-6 glow-effect">
+         <p class="text-sm font-medium mb-4" style="color: var(--color-secondary);">Ikuti saya di:</p>
+         <div class="flex gap-4"><a href="https://www.instagram.com/pringgarf/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl card-border flex items-center justify-center social-icon" style="color: var(--color-text);">
+           <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+           </svg></a> <a href="https://www.tiktok.com/@prprshsh" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl card-border flex items-center justify-center social-icon" style="color: var(--color-text);">
+           <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0011.14-4.02v-6.95a8.16 8.16 0 004.65 1.46v-3.4a4.84 4.84 0 01-1.2-.5z" />
+           </svg></a> <a href="https://github.com/pringgaxii1" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl card-border flex items-center justify-center social-icon" style="color: var(--color-text);">
+           <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+           </svg></a>
+         </div>
+        </div>
+       </div><!-- Contact Form -->
+       <div class="card-border rounded-2xl p-8 glow-effect">
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+         <div><label for="name" class="block text-sm mb-2 font-semibold" style="color: var(--color-text);">Nama Lengkap</label> <input type="text" id="name" name="name" required class="input-field w-full px-4 py-3 rounded-lg" style="color: var(--color-text);" placeholder="Masukkan nama Anda">
+         </div>
+         <div><label for="email" class="block text-sm mb-2 font-semibold" style="color: var(--color-text);">Email</label> <input type="email" id="email" name="email" required class="input-field w-full px-4 py-3 rounded-lg" style="color: var(--color-text);" placeholder="email@contoh.com">
+         </div>
+         <div><label for="subject" class="block text-sm mb-2 font-semibold" style="color: var(--color-text);">Subjek</label> <input type="text" id="subject" name="subject" required class="input-field w-full px-4 py-3 rounded-lg" style="color: var(--color-text);" placeholder="Subjek pesan">
+         </div>
+         <div><label for="message" class="block text-sm mb-2 font-semibold" style="color: var(--color-text);">Pesan</label> <textarea id="message" name="message" rows="4" required class="input-field w-full px-4 py-3 rounded-lg resize-none" style="color: var(--color-text);" placeholder="Tulis pesan Anda..."></textarea>
+         </div><button type="submit" id="submit-btn" class="btn-primary w-full py-4 rounded-lg font-semibold text-sm tracking-wide flex items-center justify-center gap-2 text-black relative z-10"> <span id="submit-text">KIRIM PESAN</span> <span id="submit-spinner" class="loading-spinner hidden"></span> </button>
+        </form><!-- Messages List -->
+        <div id="messages-section" class="mt-8 hidden">
+         <div class="flex items-center justify-between mb-4">
+          <h4 class="font-display font-semibold" style="color: var(--color-text);">Pesan Terkirim</h4><span id="message-count" class="text-sm px-3 py-1 rounded-lg font-semibold card-border gradient-text">0</span>
+         </div>
+         <div id="messages-list" class="space-y-3 max-h-48 overflow-y-auto"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer class="py-12" style="background-color: var(--color-bg); border-top: 1px solid rgba(0, 212, 255, 0.2);">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-8"><!-- Brand -->
+       <div>
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-10 h-10 rounded-full glow-effect flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-primary), #00a8cc);"><span class="font-display text-lg font-bold text-black">PF</span>
+         </div><span class="font-display text-xl font-bold gradient-text">P'ortofolio</span>
+        </div>
+        <p class="text-sm" style="color: var(--color-secondary);">Pelajar dengan minat di bidang Teknik Sipil dan Arsitektur.</p>
+       </div><!-- Quick Links -->
+       <div>
+        <h4 class="font-display font-semibold mb-4" style="color: var(--color-text);">Navigasi</h4>
+        <div class="space-y-2"><a href="#home" class="block text-sm hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-secondary);">Beranda</a> <a href="#about" class="block text-sm hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-secondary);">Tentang Saya</a> <a href="#skills" class="block text-sm hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-secondary);">Keahlian</a> <a href="#portfolio" class="block text-sm hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-secondary);">Portofolio</a> <a href="#experience" class="block text-sm hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-secondary);">Pengalaman</a> <a href="#contact" class="block text-sm hover:text-[var(--color-primary)] transition-colors" style="color: var(--color-secondary);">Kontak</a>
+        </div>
+       </div><!-- Contact -->
+       <div>
+        <h4 class="font-display font-semibold mb-4" style="color: var(--color-text);">Kontak</h4>
+        <div class="space-y-2 text-sm" style="color: var(--color-secondary);">
+         <p>📧 pringgarizkyaf@gmail.com</p>
+         <p>📱 0831-9579-3603</p>
+         <p>📍 Subang, Jawa Barat</p>
+        </div>
+       </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4" style="border-top: 1px solid rgba(0, 212, 255, 0.2);">
+       <p class="text-sm" style="color: var(--color-secondary);">© <span id="current-year">2024</span> Pringga Rizkya F. All rights reserved.</p>
+       <div class="flex gap-4"><a href="https://www.instagram.com/pringgarf/" target="_blank" rel="noopener noreferrer" class="social-icon" style="color: var(--color-secondary);">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+         </svg></a> <a href="https://www.tiktok.com/@prprshsh" target="_blank" rel="noopener noreferrer" class="social-icon" style="color: var(--color-secondary);">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0011.14-4.02v-6.95a8.16 8.16 0 004.65 1.46v-3.4a4.84 4.84 0 01-1.2-.5z" />
+         </svg></a> <a href="https://github.com/pringgaxii1" target="_blank" rel="noopener noreferrer" class="social-icon" style="color: var(--color-secondary);">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+    </footer>
+   </main><!-- Fixed Scroll to Top --> <button id="scroll-to-top" class="hidden fixed bottom-8 right-8 w-12 h-12 rounded-full card-border glow-effect flex items-center justify-center z-40 hover-lift" style="background: var(--color-surface);" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-primary);"><path d="M18 15l-6-6-6 6" />
+    </svg></button>
+  </div>
+  <script>
+    // Default Configuration
+    const defaultConfig = {
+      profile_photo_url: 'https://i.pinimg.com/736x/1c/e8/f8/1ce8f81a67d65bc34b6acf7a7926879b.jpg',
+      hero_greeting: 'Halo, Saya...',
+      hero_cta_text: 'LIHAT PORTOFOLIO',
+      project_1_title: 'Proyek 1',
+      project_1_desc: 'Deskripsi proyek akan ditampilkan di sini.',
+      project_1_url: 'https://i.pinimg.com/736x/97/03/6c/97036cb19441632ce12b8890593da3b0.jpg',
+      project_1_link: 'https://id.pinterest.com/pringgarf/_pins/',
+      project_2_title: 'Proyek 2',
+      project_2_desc: 'Deskripsi proyek akan ditampilkan di sini.',
+      project_2_url: 'https://i.pinimg.com/736x/84/f6/8e/84f68e8b9a1724aef158b224484cb671.jpg',
+      project_2_link: 'https://id.pinterest.com/pringgarf/_pins/',
+      project_3_title: 'Proyek 3',
+      project_3_desc: 'Deskripsi proyek akan ditampilkan di sini.',
+      project_3_url: 'https://i.pinimg.com/736x/47/c3/5b/47c35b3c5ab99f867b26f8f73e3d60a9.jpg',
+      project_3_link: 'https://id.pinterest.com/pringgarf/_pins/',
+      cert_1_name: 'Sertifikat 1',
+      cert_1_url: 'https://i.pinimg.com/736x/2d/bf/d2/2dbfd2c84526dab69337b34151752cf8.jpg',
+      cert_2_name: 'Sertifikat 2',
+      cert_2_url: 'https://i.pinimg.com/736x/40/bd/4b/40bd4be1f1787850e4261b601a2ad953.jpg',
+      cert_3_name: 'Sertifikat 3',
+      cert_3_url: 'https://i.pinimg.com/736x/a8/a3/5b/a8a35bbc8114178b6c0025b5a9f6c446.jpg',
+      background_color: '#ffffff',
+      surface_color: '#ffffff',
+      text_color: '#1a1a1a',
+      primary_color: '#2563eb',
+      secondary_color: '#4b5563',
+      font_family: 'Poppins',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+    let messagesData = [];
+    let currentRecordCount = 0;
+
+    // Element SDK Handler
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      const customFont = config.font_family || defaultConfig.font_family;
+      const bodyFontStack = 'Poppins, sans-serif';
+      const displayFontStack = 'Playfair Display, serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      // Update Profile Images
+      const profileUrl = config.profile_photo_url || defaultConfig.profile_photo_url;
+      
+      const navProfileImg = document.getElementById('nav-profile-img');
+      if (navProfileImg && profileUrl) {
+        navProfileImg.src = profileUrl;
+        navProfileImg.classList.remove('hidden');
+      }
+      
+      const heroProfileImg = document.getElementById('hero-profile-img');
+      if (heroProfileImg && profileUrl) {
+        heroProfileImg.src = profileUrl;
+        heroProfileImg.classList.remove('hidden');
+      }
+      
+      // Update Hero Section
+      const heroGreeting = document.getElementById('hero-greeting');
+      if (heroGreeting) {
+        heroGreeting.textContent = config.hero_greeting || defaultConfig.hero_greeting;
+        heroGreeting.style.fontFamily = `${customFont}, ${bodyFontStack}`;
+        heroGreeting.style.fontSize = `${baseSize * 0.875}px`;
+      }
+      
+      const heroCtaText = document.getElementById('hero-cta-text');
+      if (heroCtaText) {
+        heroCtaText.textContent = config.hero_cta_text || defaultConfig.hero_cta_text;
+      }
+      
+      // Update Projects
+      for (let i = 1; i <= 3; i++) {
+        const titleEl = document.getElementById(`project-${i}-title`);
+        const descEl = document.getElementById(`project-${i}-desc`);
+        const imgEl = document.getElementById(`project-${i}-img`);
+        const linkEl = document.getElementById(`project-${i}-link`);
+        
+        if (titleEl) titleEl.textContent = config[`project_${i}_title`] || defaultConfig[`project_${i}_title`];
+        if (descEl) descEl.textContent = config[`project_${i}_desc`] || defaultConfig[`project_${i}_desc`];
+        if (linkEl) linkEl.href = config[`project_${i}_link`] || defaultConfig[`project_${i}_link`];
+        
+        if (imgEl && config[`project_${i}_url`]) {
+          imgEl.src = config[`project_${i}_url`];
+          imgEl.classList.remove('hidden');
+        }
+      }
+      
+      // Update Certificates
+      for (let i = 1; i <= 3; i++) {
+        const nameEl = document.getElementById(`cert-${i}-name`);
+        const imgEl = document.getElementById(`cert-${i}-img`);
+        
+        if (nameEl) nameEl.textContent = config[`cert_${i}_name`] || defaultConfig[`cert_${i}_name`];
+        
+        if (imgEl && config[`cert_${i}_url`]) {
+          imgEl.src = config[`cert_${i}_url`];
+          imgEl.classList.remove('hidden');
+        }
+      }
+      
+      // Apply Colors
+      document.documentElement.style.setProperty('--color-bg', config.background_color || defaultConfig.background_color);
+      document.documentElement.style.setProperty('--color-surface', config.surface_color || defaultConfig.surface_color);
+      document.documentElement.style.setProperty('--color-text', config.text_color || defaultConfig.text_color);
+      document.documentElement.style.setProperty('--color-primary', config.primary_color || defaultConfig.primary_color);
+      document.documentElement.style.setProperty('--color-secondary', config.secondary_color || defaultConfig.secondary_color);
+      
+      // Apply Font
+      document.querySelectorAll('.font-body, body').forEach(el => {
+        el.style.fontFamily = `${customFont}, ${bodyFontStack}`;
+        el.style.fontSize = `${baseSize}px`;
+      });
+      
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = `${customFont}, ${displayFontStack}`;
+      });
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              cfg.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              cfg.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (value) => {
+            cfg.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (value) => {
+            cfg.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['profile_photo_url', cfg.profile_photo_url || defaultConfig.profile_photo_url],
+        ['hero_greeting', cfg.hero_greeting || defaultConfig.hero_greeting],
+        ['hero_cta_text', cfg.hero_cta_text || defaultConfig.hero_cta_text],
+        ['project_1_title', cfg.project_1_title || defaultConfig.project_1_title],
+        ['project_1_desc', cfg.project_1_desc || defaultConfig.project_1_desc],
+        ['project_1_url', cfg.project_1_url || defaultConfig.project_1_url],
+        ['project_1_link', cfg.project_1_link || defaultConfig.project_1_link],
+        ['project_2_title', cfg.project_2_title || defaultConfig.project_2_title],
+        ['project_2_desc', cfg.project_2_desc || defaultConfig.project_2_desc],
+        ['project_2_url', cfg.project_2_url || defaultConfig.project_2_url],
+        ['project_2_link', cfg.project_2_link || defaultConfig.project_2_link],
+        ['project_3_title', cfg.project_3_title || defaultConfig.project_3_title],
+        ['project_3_desc', cfg.project_3_desc || defaultConfig.project_3_desc],
+        ['project_3_url', cfg.project_3_url || defaultConfig.project_3_url],
+        ['project_3_link', cfg.project_3_link || defaultConfig.project_3_link],
+        ['cert_1_name', cfg.cert_1_name || defaultConfig.cert_1_name],
+        ['cert_1_url', cfg.cert_1_url || defaultConfig.cert_1_url],
+        ['cert_2_name', cfg.cert_2_name || defaultConfig.cert_2_name],
+        ['cert_2_url', cfg.cert_2_url || defaultConfig.cert_2_url],
+        ['cert_3_name', cfg.cert_3_name || defaultConfig.cert_3_name],
+        ['cert_3_url', cfg.cert_3_url || defaultConfig.cert_3_url]
+      ]);
+    }
+
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        messagesData = data;
+        currentRecordCount = data.length;
+        renderMessages();
+      }
+    };
+
+    function renderMessages() {
+      const messagesSection = document.getElementById('messages-section');
+      const messagesList = document.getElementById('messages-list');
+      const messageCount = document.getElementById('message-count');
+      
+      if (messagesData.length > 0) {
+        messagesSection.classList.remove('hidden');
+        messageCount.textContent = messagesData.length;
+        
+        const existingItems = new Map(
+          [...messagesList.children].map(el => [el.dataset.messageId, el])
+        );
+        
+        messagesData.forEach(msg => {
+          if (existingItems.has(msg.__backendId)) {
+            const el = existingItems.get(msg.__backendId);
+            el.querySelector('.msg-subject').textContent = msg.subject;
+            el.querySelector('.msg-name').textContent = msg.name;
+            existingItems.delete(msg.__backendId);
+          } else {
+            const msgEl = document.createElement('div');
+            msgEl.dataset.messageId = msg.__backendId;
+            msgEl.className = 'p-3 rounded-lg card-border text-sm';
+            msgEl.innerHTML = `
+              <p class="msg-subject font-semibold" style="color: var(--color-text);">${msg.subject}</p>
+              <p class="msg-name text-xs" style="color: var(--color-secondary);">dari ${msg.name}</p>
+            `;
+            messagesList.appendChild(msgEl);
+          }
+        });
+        
+        existingItems.forEach(el => el.remove());
+      } else {
+        messagesSection.classList.add('hidden');
+      }
+    }
+
+    // Contact Form Handler
+    async function handleContactSubmit(e) {
+      e.preventDefault();
+      
+      if (currentRecordCount >= 999) {
+        showToast('Batas maksimum 999 pesan tercapai', 'error');
+        return;
+      }
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-text');
+      const submitSpinner = document.getElementById('submit-spinner');
+      
+      submitBtn.disabled = true;
+      submitText.textContent = 'MENGIRIM...';
+      submitSpinner.classList.remove('hidden');
+      
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value,
+        createdAt: new Date().toISOString()
+      };
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(formData);
+        
+        if (result.isOk) {
+          showToast('Pesan berhasil dikirim!', 'success');
+          document.getElementById('contact-form').reset();
+        } else {
+          showToast('Gagal mengirim pesan. Silakan coba lagi.', 'error');
+        }
+      } else {
+        showToast('Pesan berhasil dikirim!', 'success');
+        document.getElementById('contact-form').reset();
+      }
+      
+      submitBtn.disabled = false;
+      submitText.textContent = 'KIRIM PESAN';
+      submitSpinner.classList.add('hidden');
+    }
+
+    // Toast Notification
+    function showToast(message, type) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast px-4 py-3 rounded-lg card-border flex items-center gap-2 shadow-lg glow-effect';
+      toast.style.backgroundColor = type === 'success' ? 'rgba(0, 212, 255, 0.2)' : 'rgba(255, 100, 100, 0.2)';
+      toast.style.color = type === 'success' ? 'var(--color-primary)' : '#ff6464';
+      toast.innerHTML = `
+        <span>${type === 'success' ? '✅' : '❌'}</span>
+        <span class="text-sm font-medium">${message}</span>
+      `;
+      container.appendChild(toast);
+      
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const overlay = document.getElementById('mobile-overlay');
+      menu.classList.toggle('active');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Search Handler
+    function handleSearch(query) {
+      const resultsContainer = document.getElementById('search-results');
+      const resultsContent = document.getElementById('search-results-content');
+      
+      if (query.length < 2) {
+        resultsContainer.classList.add('hidden');
+        return;
+      }
+      
+      const sections = [
+        { name: 'Beranda', href: '#home', keywords: ['home', 'beranda', 'utama'] },
+        { name: 'Tentang Saya', href: '#about', keywords: ['about', 'tentang', 'profil'] },
+        { name: 'Keahlian', href: '#skills', keywords: ['skill', 'keahlian', 'kemampuan'] },
+        { name: 'Portofolio', href: '#portfolio', keywords: ['portfolio', 'proyek', 'karya'] },
+        { name: 'Pengalaman', href: '#experience', keywords: ['experience', 'pengalaman', 'prestasi'] },
+        { name: 'Kontak', href: '#contact', keywords: ['contact', 'kontak', 'hubungi'] }
+      ];
+      
+      const results = sections.filter(section => 
+        section.name.toLowerCase().includes(query.toLowerCase()) ||
+        section.keywords.some(k => k.includes(query.toLowerCase()))
+      );
+      
+      if (results.length > 0) {
+        resultsContent.innerHTML = results.map(r => 
+          `<a href="${r.href}" class="block py-2 px-3 rounded-lg hover:bg-[var(--color-bg)] transition-colors font-medium" style="color: var(--color-text);" onclick="document.getElementById('search-results').classList.add('hidden'); document.getElementById('search-input').value = '';">${r.name}</a>`
+        ).join('');
+        resultsContainer.classList.remove('hidden');
+      } else {
+        resultsContent.innerHTML = '<p class="py-2" style="color: var(--color-secondary);">Tidak ada hasil</p>';
+        resultsContainer.classList.remove('hidden');
+      }
+    }
+
+    // Active Navigation
+    function updateActiveNav() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (window.scrollY >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    // Scroll to Top Button
+    function updateScrollToTop() {
+      const scrollBtn = document.getElementById('scroll-to-top');
+      if (window.scrollY > 500) {
+        scrollBtn.classList.remove('hidden');
+      } else {
+        scrollBtn.classList.add('hidden');
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      updateActiveNav();
+      updateScrollToTop();
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Set Current Year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Initialize SDKs
+    async function init() {
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+      
+      onConfigChange(config);
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c51a079b0edfd77',t:'MTc2OTYxNTIzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
